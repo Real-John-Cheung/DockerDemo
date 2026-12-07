@@ -1,6 +1,10 @@
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+WORKDIR /src
+COPY . .
+RUN dotnet publish -c Release -o /app/publish
+
 FROM mcr.microsoft.com/dotnet/aspnet:10.0.12
 WORKDIR /app
-COPY . .
-RUN dotnet publish -c Release -o out
+COPY --from=build /app/publish .
 EXPOSE 8080
-ENTRYPOINT ["dotnet", "out/DockerDemo.dll"]
+ENTRYPOINT ["dotnet", "DockerDemo.dll"]
